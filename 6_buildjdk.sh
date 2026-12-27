@@ -68,6 +68,12 @@ else
   mv ${desktop_mac} ${desktop_mac}_NOTIOS
   mkdir -p ${desktop_mac}/native
   mv ${desktop_mac}_NOTIOS/native/libjsound ${desktop_mac}/native/
+
+  # Step 3: Tune C2 JIT thresholds, CodeCache size, and GC thread defaults for iOS
+  sed -i '' 's/Tier4CompileThreshold, 15000/Tier4CompileThreshold, 10000/g' src/hotspot/share/opto/c2_globals.hpp || true
+  sed -i '' 's/ReservedCodeCacheSize, 240\*M/ReservedCodeCacheSize, 128*M/g' src/hotspot/share/opto/c2_globals.hpp || true
+  sed -i '' 's/ParallelGCThreads, 0/ParallelGCThreads, 2/g' src/hotspot/share/gc/shared/gc_globals.hpp || true
+  sed -i '' 's/ConcGCThreads, 0/ConcGCThreads, 1/g' src/hotspot/share/gc/shared/gc_globals.hpp || true
 fi
 
 bash ./configure \
